@@ -1,0 +1,39 @@
+[project]
+name = "transaction-fraud-ai-platform"
+version = "1.0.0"
+description = "Agentic transaction fraud detection and explanation service"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.115,<1.0",
+  "uvicorn[standard]>=0.30,<1.0",
+  "pydantic>=2.8,<3.0",
+  "pydantic-settings>=2.4,<3.0",
+  "langgraph>=0.2.50,<1.0",
+  "langchain-core>=0.3,<1.0",
+  "scikit-learn>=1.5,<2.0",
+  "numpy>=1.26,<3.0",
+  "mcp[cli]>=1.2,<2.0",
+  "httpx>=0.27,<1.0",
+  "langsmith>=0.1.140,<1.0",
+  "python-dotenv>=1.0,<2.0"
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "pytest-asyncio>=0.24", "ruff>=0.6", "httpx>=0.27"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+asyncio_mode = "auto"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["app*"]
+exclude = [
+    "tests*",
+    "infra*",
+    "knowledge_base*"
+]

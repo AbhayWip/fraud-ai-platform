@@ -1,0 +1,64 @@
+{
+  "evaluation_summary": {
+    "finder_cases_passed": 2,
+    "finder_cases_total": 2,
+    "explainer_checks_passed": 5,
+    "explainer_checks_total": 5
+  },
+  "finder": {
+    "total_cases": 2,
+    "passed": 2,
+    "failed": 0,
+    "case_results": [
+      {
+        "case": "EVAL-LOW",
+        "expected": false,
+        "actual": false,
+        "pass": true,
+        "risk_score": 0,
+        "risk_level": "LOW",
+        "violated_rules": []
+      },
+      {
+        "case": "EVAL-HIGH",
+        "expected": true,
+        "actual": true,
+        "pass": true,
+        "risk_score": 30,
+        "risk_level": "MEDIUM",
+        "violated_rules": [
+          {
+            "rule_id": "FR-001",
+            "rule_name": "High-value transaction",
+            "severity": "HIGH",
+            "evidence": "Transaction amount INR 250000.00 exceeded the configured threshold 100000.00."
+          }
+        ]
+      }
+    ],
+    "metrics": {
+      "confusion_matrix": {
+        "true_positive": 1,
+        "false_positive": 0,
+        "true_negative": 1,
+        "false_negative": 0
+      },
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "accuracy": 1.0
+    }
+  },
+  "explainer": {
+    "checks": {
+      "has_explanation": true,
+      "correct_rule_reference": true,
+      "has_investigation_checklist": true,
+      "mcp_payload_minimized": true,
+      "account_number_not_reported_as_shared": true
+    },
+    "passed": 5,
+    "total_checks": 5,
+    "explanation_preview": "FR-001 (High-value transaction): A transaction exceeds the institution's configured high-value threshold. Evidence: Amount exceeded configured threshold Next step: Confirm customer intent, verify the beneficiary and payment purpose, and compare the amount with the customer's established activity. A "
+  }
+}

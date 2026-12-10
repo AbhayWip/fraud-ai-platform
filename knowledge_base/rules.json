@@ -1,0 +1,71 @@
+[
+  {
+    "rule_id": "FR-001",
+    "name": "High-value transaction",
+    "description": "A transaction exceeds the institution's configured high-value threshold.",
+    "detection_logic": "Transaction amount is greater than the configured threshold.",
+    "threshold": 100000,
+    "field": "amount",
+    "operator": "gt",
+    "severity": "HIGH",
+    "investigation_guidance": "Confirm customer intent, verify the beneficiary and payment purpose, and compare the amount with the customer's established activity. A high-value transaction alone is not proof of fraud."
+  },
+  {
+    "rule_id": "FR-002",
+    "name": "Large cash deposit",
+    "description": "A cash deposit exceeds the financial institution's configured cash-deposit threshold.",
+    "detection_logic": "A CREDIT transaction identified as cash has an amount greater than the cash-deposit threshold.",
+    "threshold": 50000,
+    "field": "cash_credit_amount",
+    "operator": "gt",
+    "severity": "HIGH",
+    "investigation_guidance": "Verify the source of funds, deposit channel, supporting documents and whether the deposit pattern is consistent with the customer's profile. Apply the institution's AML and reporting procedures where applicable."
+  },
+  {
+    "rule_id": "FR-003",
+    "name": "Large cash withdrawal",
+    "description": "A cash withdrawal exceeds the institution's configured cash-withdrawal threshold.",
+    "detection_logic": "A DEBIT transaction identified as cash has an amount greater than the cash-withdrawal threshold.",
+    "threshold": 50000,
+    "field": "cash_debit_amount",
+    "operator": "gt",
+    "severity": "HIGH",
+    "investigation_guidance": "Confirm the withdrawal was authorized, review ATM or branch channel evidence and authentication signals, and check whether the amount and timing are consistent with the customer's normal behaviour."
+  },
+  {
+    "rule_id": "FR-004",
+    "name": "Multiple transactions below threshold",
+    "description": "Several cash transactions occur just below a configured monitoring or reporting threshold within a short period.",
+    "detection_logic": "At least three prior cash transactions in the configured lookback window each fall between 80% of the reporting threshold and the threshold, exclusive of the threshold.",
+    "threshold": 100000,
+    "minimum_transactions": 3,
+    "lookback_hours": 24,
+    "field": "near_threshold_cash_transaction_count",
+    "operator": "gte",
+    "severity": "CRITICAL",
+    "investigation_guidance": "Review linked deposits or withdrawals, timing, branch or channel details, related counterparties and the aggregate amount. Assess potential structuring under institution policy; do not infer intent from the pattern alone."
+  },
+  {
+    "rule_id": "FR-005",
+    "name": "Sudden increase in transaction value",
+    "description": "The transaction amount is significantly higher than the customer's historical average transaction amount.",
+    "detection_logic": "The current amount is greater than the configured multiple of the account's historical average transaction amount.",
+    "threshold_multiplier": 5,
+    "field": "amount_vs_historical_average",
+    "operator": "gt",
+    "severity": "HIGH",
+    "investigation_guidance": "Compare the transaction with the customer's historical amounts, transaction purpose, income or business profile and recent changes in behaviour. Consider step-up verification where appropriate."
+  },
+  {
+    "rule_id": "FR-006",
+    "name": "Unusual transaction frequency",
+    "description": "The number of transactions exceeds the customer's configured normal activity within a short time window.",
+    "detection_logic": "The number of prior transactions for the account in the configured rolling window is greater than the configured count threshold.",
+    "threshold": 5,
+    "window_minutes": 10,
+    "field": "recent_transaction_count",
+    "operator": "gt",
+    "severity": "MEDIUM",
+    "investigation_guidance": "Review the transaction sequence, device and session signals, authentication events and beneficiary changes. Determine whether the activity was initiated by the customer or may indicate account takeover or automation."
+  }
+]
